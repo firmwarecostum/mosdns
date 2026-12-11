@@ -6,7 +6,7 @@ PKG_RELEASE:=1
 PKG_LICENSE:=GPL-2.0
 
 PKG_MAINTAINER:=
-PKG_BUILD_DEPENDS:=openvino
+PKG_BUILD_DEPENDS:=level-zero
 #PKG_BUILD_DEPENDS:=procps-ng-kill procps-ng-pgrep procps-ng-pkill procps-ng-pmap procps-ng-ps procps-ng-pwdx procps-ng-skill procps-ng-slabtop procps-ng-snice procps-ng-sysctl procps-ng-tload procps-ng-top procps-ng-uptime procps-ng-vmstat procps-ng-w procps-ng-watch procps-ng
 #PKG_BUILD_DEPENDS:=abseil-cpp cpuinfo eigen gflags glog libgomp libuv numactl openmp openmpi protobuf python-pybind11 python-filelock python-fsspec python-jinja2 python-networkx numpy python-sympy python-typing-extensions python-yaml vulkan-loader
 #PKG_BUILD_DEPENDS:=perl/host perl-encode-locale/host perl-file-listing/host perl-timedate/host perl-html-parser/host perl-html-tagset/host perl-http-message/host perl-clone/host perl-io-html/host perl-http-cookiejar/host perl-http-cookies/host perl-http-daemon/host perl-http-date/host perl-http-negotiate/host perl-lwp-mediatypes/host perl-net-http/host perl-try-tiny/host perl-uri/host perl-www-robotrules/host

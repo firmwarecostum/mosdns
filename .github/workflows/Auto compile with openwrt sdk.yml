@@ -25,7 +25,6 @@ jobs:
   job_check:
     name: Check Version
     runs-on: ubuntu-26.04
-    timeout-minutes: 7200
     outputs:
       mosdns_version: ${{ steps.check_version.outputs.latest_version }}
       has_update: ${{ steps.check_version.outputs.has_update }}
@@ -58,7 +57,7 @@ jobs:
           echo "![](https://img.shields.io/github/downloads/${{ env.mosdns }}/${{steps.check_version.outputs.latest_version}}/total?style=flat-square)" >> release.txt
           echo "### mosdns Info" >> release.txt
           echo "**:minidisc: mosdns Version: ${{steps.check_version.outputs.latest_version}}**" >> release.txt
-          echo "**:gear: OpenWrt SDK Version: 25.12.6**" >> release.txt
+          echo "**:gear: OpenWrt SDK Version: 25.12.7**" >> release.txt
           touch release.txt
 
       - name: Generate new tag & release
@@ -76,7 +75,6 @@ jobs:
     needs: job_check
     if: needs.job_check.outputs.has_update == 'true'
     runs-on: ubuntu-26.04
-    timeout-minutes: 7200
     steps:
       - name: Install packages
         run: |
@@ -87,17 +85,17 @@ jobs:
           sudo apt-get -qq autoremove --purge
           sudo apt-get -qq clean
 
-      - name: Cache openwrt SDK
-        id: cache-sdk
-        uses: actions/cache@v4
-        with:
-          path: sdk
-          key: openwrt-sdk-25.12.6-armsr-armv8
+#      - name: Cache openwrt SDK
+#        id: cache-sdk
+#        uses: actions/cache@v4
+#        with:
+#          path: sdk
+#          key: openwrt-sdk-25.12.7-armsr-armv8
 
       - name: Initialization environment
         if: steps.cache-sdk.outputs.cache-hit != 'true'
         env:
-          url_sdk: https://github.com/esaaprillia/packages/releases/download/glibc/openwrt-sdk-25.12.6-armsr-armv8_gcc-14.4.0_glibc.Linux-x86_64.tar.zst
+          url_sdk: https://github.com/esaaprillia/packages/releases/download/glibc/openwrt-sdk-25.12.7-armsr-armv8_gcc-14.4.0_glibc.Linux-x86_64.tar.zst
         run: |
           wget ${{ env.url_sdk }}
           file_name=$(echo ${{env.url_sdk}} | awk -F/ '{print $NF}')
@@ -171,23 +169,22 @@ jobs:
     if: needs.job_check.outputs.has_update == 'true'
     needs: job_check
     runs-on: ubuntu-26.04
-    timeout-minutes: 7200
     name: build (${{ matrix.platform }})
     strategy:
       fail-fast: false
       matrix:
         include:
-          - platform: openwrt-sdk-25.12.6-x86_64
-            url_sdk: https://downloads.openwrt.org/releases/25.12.6/targets/x86/64/openwrt-sdk-25.12.6-x86-64_gcc-14.3.0_musl.Linux-x86_64.tar.zst
+          - platform: openwrt-sdk-25.12.7-x86_64
+            url_sdk: https://downloads.openwrt.org/releases/25.12.7/targets/x86/64/openwrt-sdk-25.12.7-x86-64_gcc-14.3.0_musl.Linux-x86_64.tar.zst
 
           - platform: aarch64_generic-snapshots
             url_sdk: https://downloads.openwrt.org/snapshots/targets/armsr/armv8/openwrt-sdk-armsr-armv8_gcc-14.3.0_musl.Linux-x86_64.tar.zst
             
-          - platform: ARMSR openwrt-sdk-25.12.6
-            url_sdk: https://github.com/esaaprillia/packages/releases/download/glibc/openwrt-sdk-25.12.6-armsr-armv8_gcc-14.4.0_glibc.Linux-x86_64.tar.zst
+          - platform: ARMSR openwrt-sdk-25.12.7
+            url_sdk: https://github.com/esaaprillia/packages/releases/download/glibc/openwrt-sdk-25.12.7-armsr-armv8_gcc-14.4.0_glibc.Linux-x86_64.tar.zst
             
-          - platform: PI5 openwrt-sdk-25.12.6
-            url_sdk: https://downloads.openwrt.org/releases/25.12.6/targets/bcm27xx/bcm2712/openwrt-sdk-25.12.6-bcm27xx-bcm2712_gcc-14.3.0_musl.Linux-x86_64.tar.zst
+          - platform: PI5 openwrt-sdk-25.12.7
+            url_sdk: https://downloads.openwrt.org/releases/25.12.7/targets/bcm27xx/bcm2712/openwrt-sdk-25.12.7-bcm27xx-bcm2712_gcc-14.3.0_musl.Linux-x86_64.tar.zst
 
     steps:
       - name: Initialization ${{ matrix.platform }} compile environment
@@ -293,7 +290,7 @@ jobs:
           echo "![](https://img.shields.io/github/downloads/${{ env.mosdns }}/${{needs.job_check.outputs.mosdns_version}}/total?style=flat-square)" >> release.txt
           echo "### mosdns Info" >> release.txt
           echo "**:minidisc: mosdns Version: ${{needs.job_check.outputs.mosdns_version}}**" >> release.txt
-          echo "**:gear: OpenWrt SDK Version: 25.12.6**" >> release.txt
+          echo "**:gear: OpenWrt SDK Version: 25.12.7**" >> release.txt
 
           echo "### Packages Version" >> release.txt
           echo "**package name**|**package version**" >> release.txt
